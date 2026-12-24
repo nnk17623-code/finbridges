@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #102447;
+  --color-navy-light: #1a3566;
+  --color-navy-dark: #0a1730;
+  --color-teal: #14b8a6;
+  --color-teal-dark: #0d9488;
+  --color-teal-soft: #e6f9f6;
+  --color-surface: #f5f7fa;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Tamil", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --fb-navy: #102447;
+  --fb-navy-light: #1a3566;
+  --fb-teal: #14b8a6;
+  --fb-teal-dark: #0d9488;
+  --fb-white: #ffffff;
+  --fb-bg: #f5f7fa;
+  --fb-border: #e2e8f0;
+  --fb-text: #102447;
+  --fb-muted: #5b6b84;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--fb-bg);
+  color: var(--fb-text);
+  font-family: "Plus Jakarta Sans", "Noto Sans Tamil", system-ui, -apple-system, sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* Subtle fintech surface shadow */
+@layer components {
+  .fb-card {
+    background: #ffffff;
+    border: 1px solid #e6ebf2;
+    box-shadow: 0 1px 2px rgba(16, 36, 71, 0.04), 0 6px 20px -12px rgba(16, 36, 71, 0.08);
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 200ms ease;
+  }
+
+  .fb-card-hover:hover {
+    transform: translateY(-2px);
+    border-color: rgba(20, 184, 166, 0.45);
+    box-shadow: 0 4px 12px rgba(16, 36, 71, 0.06), 0 14px 28px -12px rgba(16, 36, 71, 0.14);
+  }
+}
+
+/* Smooth page enter animation */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: fadeSlideUp 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes toastPop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-toast {
+  animation: toastPop 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 1.8s ease-in-out infinite;
+}
+
+/* Clean custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Progress bar smooth transition */
+.readiness-bar-fill {
+  transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.readiness-ring-circle {
+  transition: stroke-dashoffset 520ms cubic-bezier(0.22, 1, 0.36, 1), stroke 300ms ease;
+}
+
+/* Custom checkbox accent */
+.fb-checkbox:checked {
+  background-color: #14b8a6;
+  border-color: #14b8a6;
+}
+
+/* Focus ring consistency */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #14b8a6;
+  outline-offset: 2px;
+}
